@@ -41,10 +41,10 @@ export default function PurchasesPage() {
     const totalPurchases = purchases.length;
 
     const totalPurchaseValue = purchases.reduce(
-      (total, purchase) => total + purchase.total,
+      (total, purchase) => total + Number(purchase.total),
       0,
     );
-
+    
     const currentDate = new Date();
     const currentMonth = `${currentDate.getFullYear()}-${String(
       currentDate.getMonth() + 1,
