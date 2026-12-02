@@ -164,23 +164,93 @@ cd backend
 npm install
 ```
 
-Configure as variáveis de ambiente conforme o arquivo de exemplo disponível no projeto.
+Configure as variáveis de ambiente em um arquivo .env dentro da pasta backend:
 
-Execute as migrations e inicie o backend seguindo os scripts definidos no `package.json`.
+```bash
+DATABASE_URL="sua_url_de_conexao_postgresql"
+DIRECT_URL="sua_url_de_conexao_postgresql"
+JWT_SECRET="sua_chave_secreta"
+PORT=3000
+```
 
-### 4. Configure o Frontend
+Utilize as URLs e credenciais do seu próprio banco PostgreSQL. Nunca compartilhe ou versione o arquivo .env.
 
-Em outro terminal:
+### 4. Prepare o banco de dados
+
+Gere o Prisma Client:
+
+```bash
+npx prisma generate --config prisma7.config.ts
+```
+
+Aplique as migrations existentes:
+
+```bash
+npx prisma migrate deploy --config prisma7.config.ts
+```
+
+### 5. Crie o primeiro administrador
+
+Configure também as variáveis abaixo no arquivo `.env` do backend:
+
+```bash
+ADMIN_NAME="Nome do administrador"
+ADMIN_EMAIL="admin@exemplo.com"
+ADMIN_PHONE="(00) 00000-0000"
+ADMIN_PASSWORD="sua_senha_forte"
+```
+
+Execute o script:
+
+```bash
+npx tsx src/scripts/create-admin.ts
+```
+
+Esse procedimento cria o primeiro usuário com perfil ADMIN e só funciona quando o banco de dados ainda não possui usuários cadastrados. Utilize uma senha forte e não compartilhe o arquivo .env.
+
+### 6. Inicie o Backend
+
+```bash
+npm run dev
+```
+
+### 7. Configure o Frontend
+
+Abra outro terminal e acesse a pasta frontend:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Configure a variável `VITE_API_URL` apontando para a API local e execute:
+Configure o arquivo .env na pasta frontend:
 
 ```bash
-npm run dev
+VITE_API_URL=http://localhost:3000/api
+```
+
+Inicie a aplicação:
+
+```bash
+npm rum dev
+```
+
+O Vite exibirá o endereço local para acessar o CleanStock pelo navegador.
+
+### 8. Compilação para produção
+
+Backend:
+
+```bash
+cd backend
+npm run build
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm run build
 ```
 
 ## 📌 Status do projeto
